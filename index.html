@@ -2,12 +2,29 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Aventera — Coming Soon</title>
-    <meta name="description" content="Aventera — Digital portfolio management and marketing. Launching soon." />
-    <script type="module" crossorigin src="/aventera/assets/index-DP3gHVVd.js"></script>
-    <link rel="stylesheet" crossorigin href="/aventera/assets/index-BooGsew1.css">
+    <meta
+      name="description"
+      content="Aventera provides considered strategy, management, and growth support for ambitious businesses."
+    />
+    <meta name="theme-color" content="#0F0F0F" />
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem('aventera-theme');
+          var theme =
+            stored === 'dark' || stored === 'light'
+              ? stored
+              : window.matchMedia('(prefers-color-scheme: light)').matches
+                ? 'light'
+                : 'dark';
+          document.documentElement.setAttribute('data-theme', theme);
+        } catch (e) {}
+      })();
+    </script>
+    <title>Aventera — Strategic growth, thoughtfully managed</title>
+    <script type="module" crossorigin src="/assets/index-lK4krtcj.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-hzw8xOx2.css">
   </head>
   <body>
     <div id="root"></div>
