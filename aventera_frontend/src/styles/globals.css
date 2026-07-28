@@ -1,0 +1,144 @@
+@import 'tailwindcss';
+@import './fonts.css';
+
+/* ─── Design Tokens ─────────────────────────────────────────────
+   Declaring these inside @theme (Tailwind v4) does double duty:
+   it's both the CSS custom property AND the source Tailwind reads
+   to generate matching utility classes (bg-charcoal, text-gold,
+   font-heading, rounded-lg, shadow-card, ease-out, etc).
+   Spacing intentionally uses Tailwind's default scale — the plan's
+   16/32/64/96/128px values map exactly to 4/8/16/24/32.
+------------------------------------------------------------------- */
+@theme {
+  /* Colors */
+  --color-charcoal: #0f0f0f;
+  --color-surface: #1a1a1a;
+  --color-surface-2: #222222;
+  --color-gold: #c9a84c;
+  --color-gold-muted: rgba(201, 168, 76, 0.15);
+  --color-ivory: #f0ede6;
+  --color-warm-grey: #a09a90;
+  --color-border: #2a2a2a;
+  --color-border-gold: rgba(201, 168, 76, 0.4);
+
+  /* Typography */
+  --font-heading: 'Fraunces Variable', Georgia, serif;
+  --font-body: 'Inter Variable', system-ui, sans-serif;
+
+  /* Radius */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+
+  /* Shadows */
+  --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.4), 0 4px 16px rgba(0, 0, 0, 0.3);
+  --shadow-gold: 0 0 0 1px rgba(201, 168, 76, 0.4);
+  --shadow-hover: 0 8px 32px rgba(0, 0, 0, 0.5);
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+  --default-transition-duration: 250ms;
+  --default-transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ─── Light Mode Overrides ───────────────────────────
+   Same token names, same accent — just flips the base
+   palette. Gold stays gold in both themes; it's the one
+   constant the brand is built around.
+------------------------------------------------------------------- */
+[data-theme='light'] {
+  --color-charcoal: #f8f6f2;
+  --color-surface: #ffffff;
+  --color-surface-2: #f0ede6;
+  --color-gold: #b3903f;
+  --color-gold-muted: rgba(179, 144, 63, 0.12);
+  --color-ivory: #17140f;
+  --color-warm-grey: #6b6459;
+  --color-border: #e6e1d6;
+  --color-border-gold: rgba(179, 144, 63, 0.35);
+}
+
+/* ─── Base Styles ─────────────────────────────────
+   Wrapped in Tailwind's `base` layer (rather than left
+   un-layered) so it sits *below* the `utilities` layer in
+   the cascade. Un-layered CSS always beats layered CSS
+   regardless of specificity — without this wrapper, this
+   block's `* { margin: 0; padding: 0 }` reset silently wins
+   over every Tailwind margin/padding utility (mx-auto,
+   px-*, py-*, etc.) across the whole app.
+------------------------------------------------------------------- */
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-charcoal);
+    color: var(--color-ivory);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    transition: background-color 250ms cubic-bezier(0.4, 0, 0.2, 1), color 250ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-heading);
+    color: var(--color-ivory);
+    line-height: 1.2;
+    letter-spacing: 0.01em;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  img,
+  video {
+    max-width: 100%;
+    display: block;
+  }
+
+  ::selection {
+    background-color: var(--color-gold-muted);
+    color: var(--color-ivory);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 3px;
+  }
+
+  /* ─── Reduced Motion ─────────────────────────────── */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
