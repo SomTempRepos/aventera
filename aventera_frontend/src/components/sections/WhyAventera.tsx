@@ -1,32 +1,32 @@
 import { motion } from 'motion/react'
-import { ShieldCheck, Target, LineChart, Handshake } from 'lucide-react'
+import { Users, Waypoints, Zap, Share2 } from 'lucide-react'
 import { Container } from '@/components/layout/Container'
 import { SectionHeader } from '@/components/ui/SectionHeader'
 
 const reasons = [
   {
-    icon: ShieldCheck,
-    title: 'Senior only',
+    icon: Users,
+    title: 'Editors for every niche',
     description:
-      'Every engagement is led by a partner with 10+ years operating experience — never handed off to a junior team.',
+      'A deep bench across styles — gaming, commentary, vlogs, podcasts — so your channel gets a specialist, not a generalist afterthought.',
   },
   {
-    icon: Target,
-    title: 'Fixed scope',
+    icon: Waypoints,
+    title: 'Platform-native cuts',
     description:
-      'Defined deliverables and timelines agreed up front. No open-ended retainers billing by the hour.',
+      'Pacing and framing built for how each platform is actually watched — not one generic edit resized and reused everywhere.',
   },
   {
-    icon: LineChart,
-    title: 'Evidence over opinion',
+    icon: Zap,
+    title: 'Fast turnaround',
     description:
-      'Recommendations are grounded in your numbers, not a generic playbook applied regardless of context.',
+      '24–72 hour delivery windows with revisions included, so a stacked upload schedule never bottlenecks on editing.',
   },
   {
-    icon: Handshake,
-    title: 'Built to outlast us',
+    icon: Share2,
+    title: 'One team, every platform',
     description:
-      'We measure success by what your team can run without us — documented, trained, and owned internally.',
+      'Edit once — we format, schedule, and publish across YouTube, Instagram, Facebook, TikTok, and LinkedIn from there.',
   },
 ]
 
@@ -36,7 +36,7 @@ export function WhyAventera() {
       <Container>
         <SectionHeader
           eyebrow="Why Aventera"
-          title="Consulting built around outcomes, not hours logged"
+          title="Built for creators who publish everywhere, every week"
           align="center"
           className="mx-auto"
         />
@@ -53,7 +53,7 @@ export function WhyAventera() {
                 transition={{ duration: 0.5, delay: index * 0.08, ease: [0.16, 1, 0.3, 1] }}
                 className="rounded-lg border border-border bg-surface p-7"
               >
-                <Icon size={22} strokeWidth={1.75} className="text-gold" />
+                <Icon size={22} strokeWidth={1.75} className="text-crimson" />
                 <h3 className="mt-5 text-lg font-medium">{reason.title}</h3>
                 <p className="mt-2 text-sm text-warm-grey">{reason.description}</p>
               </motion.div>

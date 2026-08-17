@@ -15,7 +15,7 @@ export function Services() {
           className="mx-auto"
         />
 
-        <div className="mt-16 grid gap-6 md:grid-cols-2">
+        <div className="mt-16 grid items-stretch gap-6 md:grid-cols-2 lg:grid-cols-4">
           {services.map((service, index) => (
             <ServiceCard key={service.slug} service={service} index={index} />
           ))}

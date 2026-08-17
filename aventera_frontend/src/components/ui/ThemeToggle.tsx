@@ -12,7 +12,7 @@ export function ThemeToggle({ className }: { className?: string }) {
       aria-label={isLight ? 'Switch to dark mode' : 'Switch to light mode'}
       aria-pressed={isLight}
       className={cn(
-        'inline-flex h-9 w-9 items-center justify-center rounded-md border border-border text-warm-grey transition-colors duration-150 hover:border-border-gold hover:text-gold',
+        'inline-flex h-9 w-9 items-center justify-center rounded-md border border-border text-warm-grey transition-colors duration-150 hover:border-border-crimson hover:text-crimson',
         className
       )}
     >

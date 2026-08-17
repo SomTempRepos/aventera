@@ -9,10 +9,10 @@ export const buttonVariants = cva(
   {
     variants: {
       variant: {
-        primary: 'bg-gold text-charcoal hover:bg-ivory',
+        primary: 'bg-crimson text-charcoal hover:bg-ivory',
         outline:
-          'border border-border-gold text-ivory hover:border-gold hover:bg-gold-muted',
-        ghost: 'text-ivory hover:text-gold',
+          'border border-border-crimson text-ivory hover:border-crimson hover:bg-crimson-muted',
+        ghost: 'text-ivory hover:text-crimson',
       },
       size: {
         default: 'h-11 px-6',

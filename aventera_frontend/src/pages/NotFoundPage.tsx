@@ -7,7 +7,7 @@ export default function NotFoundPage() {
   return (
     <section className="flex min-h-[80vh] items-center py-32">
       <Container className="text-center">
-        <p className="font-heading text-2xl text-gold">404</p>
+        <p className="font-heading text-2xl text-crimson">404</p>
         <h1 className="mt-4 text-[40px] font-medium md:text-[56px]">
           This page wandered off.
         </h1>

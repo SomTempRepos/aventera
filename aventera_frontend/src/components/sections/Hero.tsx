@@ -14,7 +14,7 @@ export function Hero() {
         className="pointer-events-none absolute left-1/2 top-0 h-[560px] w-[900px] -translate-x-1/2 rounded-full opacity-20 blur-[120px]"
         style={{
           background:
-            'radial-gradient(circle, var(--color-gold) 0%, transparent 70%)',
+            'radial-gradient(circle, var(--color-crimson) 0%, transparent 70%)',
         }}
         aria-hidden="true"
       />
@@ -25,7 +25,7 @@ export function Hero() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
         >
-          <Badge>Strategy · Operations · Growth</Badge>
+          <Badge>Editing · Motion &amp; Sound · Multi-Platform Publishing</Badge>
         </motion.div>
 
         <motion.h1
@@ -34,7 +34,7 @@ export function Hero() {
           transition={{ duration: 0.6, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
           className="mx-auto mt-8 max-w-[820px] text-[44px] font-semibold leading-[1.1] md:text-[76px]"
         >
-          Strategic growth, thoughtfully managed.
+          Edited for every platform. Published to all of them.
         </motion.h1>
 
         <motion.p
@@ -43,9 +43,10 @@ export function Hero() {
           transition={{ duration: 0.6, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
           className="mx-auto mt-6 max-w-[560px] text-lg text-warm-grey"
         >
-          Aventera partners with ambitious, founder-led businesses on the
-          strategy, operations, and growth work that turns momentum into a
-          durable company — senior expertise, hands-on delivery.
+          Aventera turns raw footage and recordings into polished long-form
+          videos, shorts, and podcast episodes — then formats, schedules, and
+          publishes them across YouTube, Instagram, Facebook, TikTok, and
+          more.
         </motion.p>
 
         <motion.div
@@ -55,7 +56,7 @@ export function Hero() {
           className="mt-10 flex flex-wrap items-center justify-center gap-4"
         >
           <Button onClick={() => scrollToSection('#contact')}>
-            Start a conversation
+            Start a project
             <ArrowRight size={16} />
           </Button>
 

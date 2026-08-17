@@ -4,6 +4,7 @@ import { motion } from 'motion/react'
 import { ArrowLeft, ArrowRight, Check } from 'lucide-react'
 import { Container } from '@/components/layout/Container'
 import { Button, buttonVariants } from '@/components/ui/Button'
+import { ServiceMedia } from '@/components/ui/ServiceMedia'
 import { getServiceBySlug, services } from '@/data/services'
 import { site } from '@/data/site'
 
@@ -40,7 +41,7 @@ export default function ServicePage() {
             transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
             className="mt-8 flex items-start gap-5"
           >
-            <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-md border border-border-gold bg-gold-muted text-gold">
+            <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-md border border-border-crimson bg-crimson-muted text-crimson">
               <Icon size={26} strokeWidth={1.75} />
             </span>
             <div>
@@ -55,6 +56,18 @@ export default function ServicePage() {
         </Container>
       </section>
 
+      {/* Only renders once a video or photo is set on the service —
+          see the `media` field in src/data/services.ts */}
+      {service.media && (
+        <section className="border-t border-border">
+          <Container className="py-12 md:py-16">
+            <div className="aspect-video w-full overflow-hidden rounded-lg border border-border bg-surface-2 shadow-card">
+              <ServiceMedia service={service} />
+            </div>
+          </Container>
+        </section>
+      )}
+
       <section className="border-t border-border py-20">
         <Container className="grid gap-12 md:grid-cols-[1.1fr_0.9fr]">
           <div>
@@ -65,7 +78,7 @@ export default function ServicePage() {
             <ul className="mt-5 space-y-4">
               {service.deliverables.map((item) => (
                 <li key={item} className="flex items-start gap-3">
-                  <Check size={18} className="mt-0.5 shrink-0 text-gold" />
+                  <Check size={18} className="mt-0.5 shrink-0 text-crimson" />
                   <span className="text-warm-grey">{item}</span>
                 </li>
               ))}
@@ -73,12 +86,12 @@ export default function ServicePage() {
           </div>
 
           <aside className="h-fit rounded-lg border border-border bg-surface p-8">
-            <p className="text-xs font-medium uppercase tracking-[0.15em] text-gold">
+            <p className="text-xs font-medium uppercase tracking-[0.15em] text-crimson">
               Ideal for
             </p>
             <p className="mt-3 text-warm-grey">{service.idealFor}</p>
 
-            <p className="mt-6 text-xs font-medium uppercase tracking-[0.15em] text-gold">
+            <p className="mt-6 text-xs font-medium uppercase tracking-[0.15em] text-crimson">
               Format
             </p>
             <p className="mt-3 text-warm-grey">{service.format}</p>

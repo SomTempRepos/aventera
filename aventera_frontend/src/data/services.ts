@@ -1,13 +1,31 @@
 import type { LucideIcon } from 'lucide-react'
 import {
-  Compass,
-  TrendingUp,
-  Settings,
-  Users,
+  Film,
+  Scissors,
+  Wand2,
+  Share2,
 } from 'lucide-react'
+
+export interface ServiceVideo {
+  type: 'video'
+  /** The 11-character ID from the YouTube URL, e.g. youtube.com/watch?v=THIS_PART */
+  youtubeId: string
+  title: string
+}
+
+export interface ServiceImage {
+  type: 'image'
+  /** Path under /public, e.g. '/images/services/long-form-podcast-editing.jpg' */
+  src: string
+  alt: string
+}
+
+export type ServiceMediaData = ServiceVideo | ServiceImage
 
 export interface Service {
   slug: string
+  category: string
+  thumbnailVariant: number
   title: string
   summary: string
   icon: LucideIcon
@@ -15,76 +33,94 @@ export interface Service {
   deliverables: string[]
   idealFor: string
   format: string
+  /**
+   * Optional photo or YouTube video for the card + service page.
+   * Leave unset and the card falls back to the abstract SVG thumbnail.
+   *
+   * Video example:
+   *   media: { type: 'video', youtubeId: 'dQw4w9WgXcQ', title: 'Sample edit' }
+   * Photo example:
+   *   media: { type: 'image', src: '/images/services/long-form-podcast-editing.jpg', alt: 'Editing timeline' }
+   */
+  media?: ServiceMediaData
 }
 
 export const services: Service[] = [
   {
-    slug: 'strategic-advisory',
-    title: 'Strategic Advisory',
+    slug: 'long-form-podcast-editing',
+    category: 'Edit',
+    thumbnailVariant: 0,
+    title: 'Long-Form & Podcast Editing',
     summary:
-      'Clarify where the business is going and what to say no to along the way.',
-    icon: Compass,
+      'Raw footage and recordings, cut into videos your audience actually finishes.',
+    icon: Film,
     overview:
-      'We work directly with founders and leadership teams to pressure-test the strategy, size the real opportunity, and turn ambition into a plan the whole company can execute against.',
+      'From single-camera YouTube videos to multi-guest podcast recordings, we handle the full long-form edit — pacing, structure, and polish — so every upload feels tight, on-brand, and ready to publish.',
     deliverables: [
-      'Market and competitive position assessment',
-      '12–18 month strategic roadmap',
-      'Quarterly OKR framework tied to the roadmap',
-      'Board- and investor-ready narrative',
+      'Full edit: trims, pacing, and story structure',
+      'Multi-cam sync and switching for podcast recordings',
+      'Color correction and audio cleanup',
+      'B-roll, on-screen graphics, and chapter markers',
     ],
-    idealFor: 'Founder-led businesses past product-market fit, before their next raise or scale phase.',
-    format: 'Engagement-based, typically 6–10 weeks',
+    idealFor: 'YouTubers and podcasters publishing weekly long-form episodes who need a consistent, dedicated editor.',
+    format: 'Per-video or monthly retainer',
   },
   {
-    slug: 'growth-go-to-market',
-    title: 'Growth & Go-to-Market',
+    slug: 'shorts-reels-clipping',
+    category: 'Clip',
+    thumbnailVariant: 1,
+    title: 'Shorts, Reels & TikTok Clipping',
     summary:
-      'Build the acquisition and retention engine that gets you to the next stage.',
-    icon: TrendingUp,
+      'One long recording becomes a week of scroll-stopping vertical clips.',
+    icon: Scissors,
     overview:
-      'From positioning to pricing to channel strategy, we design and pressure-test the go-to-market motion, then help your team run it — with the metrics to know when it is working.',
+      'We watch the full episode or video, pull the moments that actually land, and reframe them into vertical, caption-driven clips built for how Shorts, Reels, and TikTok are actually watched — sound off, thumb ready to scroll.',
     deliverables: [
-      'Positioning and messaging framework',
-      'Channel strategy and pricing model',
-      'Growth metrics dashboard and reporting cadence',
-      'Hands-on support through first two quarters of execution',
+      'Moment-picking from full-length source footage',
+      'Vertical reframing and platform-safe aspect ratios',
+      'Animated, on-brand captions',
+      'Hook-first opens built to stop the scroll',
     ],
-    idealFor: 'Teams with a working product that need a repeatable path to revenue.',
-    format: 'Retainer, minimum 3 months',
+    idealFor: 'Creators and podcasters who want their long-form content working harder across TikTok, Shorts, and Reels.',
+    format: 'Subscription, delivered in weekly batches',
   },
   {
-    slug: 'operations-systems',
-    title: 'Operations & Systems',
+    slug: 'motion-graphics-color-sound',
+    category: 'Polish',
+    thumbnailVariant: 2,
+    title: 'Motion Graphics, Color & Sound',
     summary:
-      'Replace ad hoc process with the operating rhythm a growing team needs.',
-    icon: Settings,
+      'The finishing layer that makes a video feel professional, not just cut together.',
+    icon: Wand2,
     overview:
-      'We audit how the business actually runs today, then design the systems, tooling, and reporting that let you scale headcount and revenue without scaling chaos.',
+      'Titles, transitions, color, and sound are what separate a rough cut from something that feels intentional. This is a dedicated finishing pass — layered on top of any edit — for creators who want their channel to look and sound like a step up.',
     deliverables: [
-      'Operational audit and process map',
-      'Tooling and systems recommendations',
-      'Documented SOPs for core workflows',
-      'Management reporting and KPI structure',
+      'Animated titles, lower-thirds, and callouts',
+      'Custom transitions and light VFX',
+      'Color grading for a consistent channel look',
+      'Audio mixing, mastering, and noise cleanup',
     ],
-    idealFor: 'Businesses of 15–150 people feeling the strain of outgrown processes.',
-    format: 'Engagement-based, typically 4–8 weeks',
+    idealFor: 'Channels ready to move past template presets and build a distinct, recognizable visual identity.',
+    format: 'Add-on to any editing package, or standalone',
   },
   {
-    slug: 'fractional-leadership',
-    title: 'Fractional Leadership',
+    slug: 'multi-platform-publishing',
+    category: 'Publish',
+    thumbnailVariant: 3,
+    title: 'Multi-Platform Publishing & Management',
     summary:
-      'Senior operating expertise embedded in the business, without a full-time hire.',
-    icon: Users,
+      'Upload once — we format, schedule, and publish it everywhere your audience is.',
+    icon: Share2,
     overview:
-      'An Aventera partner sits inside your leadership team on a part-time basis — running point on strategy, operations, or growth until you are ready to hire permanently, or indefinitely as an extension of the team.',
+      'Editing is half the job; getting it live everywhere, correctly formatted, on schedule, is the other half. We handle publishing across YouTube, Instagram, Facebook, TikTok, and LinkedIn — so nothing sits finished on a hard drive.',
     deliverables: [
-      'Weekly leadership team involvement',
-      'Direct ownership of a functional area',
-      'Hiring plan and handover documentation',
-      'Ongoing advisory after transition',
+      'Platform-specific formatting and aspect ratios',
+      'Upload scheduling across YouTube, Instagram, Facebook, TikTok, and LinkedIn',
+      'Thumbnail design, titles, and metadata/SEO',
+      'Monthly performance reporting across platforms',
     ],
-    idealFor: 'Businesses that need senior leadership now but are not ready for a full-time executive.',
-    format: 'Ongoing, 2–3 days per week',
+    idealFor: 'Creators juggling multiple platforms who want one team handling distribution end to end.',
+    format: 'Retainer, ongoing',
   },
 ]
 

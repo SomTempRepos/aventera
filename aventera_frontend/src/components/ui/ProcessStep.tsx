@@ -17,7 +17,7 @@ export function ProcessStep({ step, index, isLast }: ProcessStepProps) {
       className="relative flex gap-6 pb-16 last:pb-0"
     >
       <div className="flex flex-col items-center">
-        <span className="font-heading text-2xl text-gold">{step.number}</span>
+        <span className="font-heading text-2xl text-crimson">{step.number}</span>
         {!isLast && <span className="mt-4 w-px flex-1 bg-border" aria-hidden="true" />}
       </div>
       <div className="pb-2">

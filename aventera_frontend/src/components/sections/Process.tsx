@@ -9,8 +9,8 @@ export function Process() {
       <Container className="grid gap-12 md:grid-cols-[0.9fr_1.1fr] md:gap-20">
         <SectionHeader
           eyebrow="Process"
-          title="An engagement built for accountability, not billable hours"
-          description="Every engagement runs through the same four stages — designed so progress is visible from week one and the work is built to outlast us."
+          title="A workflow built for consistency, not one-off edits"
+          description="Every channel runs through the same five stages — designed so a video's status is never a mystery, and delivery lands on schedule every time."
         />
 
         <div>

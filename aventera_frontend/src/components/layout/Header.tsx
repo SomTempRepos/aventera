@@ -45,7 +45,7 @@ export default function Header() {
         <div className="hidden items-center gap-3 md:flex">
           <ThemeToggle />
           <Button size="sm" onClick={() => scrollToSection('#contact')}>
-            Start a conversation
+            Start a project
           </Button>
         </div>
 

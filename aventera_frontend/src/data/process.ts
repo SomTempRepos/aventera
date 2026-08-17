@@ -7,26 +7,32 @@ export interface ProcessStepData {
 export const processSteps: ProcessStepData[] = [
   {
     number: '01',
-    title: 'Diagnose',
+    title: 'Onboard',
     description:
-      'A structured review of the business — market position, operations, and numbers — to find where growth is actually being held back.',
+      'A style guide built from your existing content — pacing, tone, brand kit, and the platforms you publish to — so edits sound like you from the first delivery.',
   },
   {
     number: '02',
-    title: 'Define',
+    title: 'Ingest',
     description:
-      'We turn the diagnosis into a specific, sequenced plan with clear owners, milestones, and the metrics that will tell us it is working.',
+      'Send raw footage or recordings through a shared drive. A dedicated editor is assigned to your channel, not a rotating pool.',
   },
   {
     number: '03',
-    title: 'Build',
+    title: 'Edit & Design',
     description:
-      'Hands-on execution alongside your team — not a slide deck handed over at the end, but a partner in the room while it gets built.',
+      'Long-form cut, short-form clips, motion graphics, color, and sound — however much of the stack you need, handled in one pass.',
   },
   {
     number: '04',
-    title: 'Hand Off',
+    title: 'Review',
     description:
-      'Systems, documentation, and a trained team so the work holds after the engagement ends. We measure ourselves on what outlasts us.',
+      'A review link with timestamped notes. Revisions turn around fast, with no scope creep or surprise fees.',
+  },
+  {
+    number: '05',
+    title: 'Publish',
+    description:
+      'Formatted per platform, scheduled, and published across YouTube, Instagram, Facebook, TikTok, and LinkedIn — so nothing sits finished on a hard drive.',
   },
 ]

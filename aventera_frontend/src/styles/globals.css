@@ -4,7 +4,7 @@
 /* ─── Design Tokens ─────────────────────────────────────────────
    Declaring these inside @theme (Tailwind v4) does double duty:
    it's both the CSS custom property AND the source Tailwind reads
-   to generate matching utility classes (bg-charcoal, text-gold,
+   to generate matching utility classes (bg-charcoal, text-crimson,
    font-heading, rounded-lg, shadow-card, ease-out, etc).
    Spacing intentionally uses Tailwind's default scale — the plan's
    16/32/64/96/128px values map exactly to 4/8/16/24/32.
@@ -14,50 +14,54 @@
   --color-charcoal: #0f0f0f;
   --color-surface: #1a1a1a;
   --color-surface-2: #222222;
-  --color-gold: #c9a84c;
-  --color-gold-muted: rgba(201, 168, 76, 0.15);
+  --color-crimson: #c9424c;
+  --color-crimson-muted: rgba(201, 66, 76, 0.15);
   --color-ivory: #f0ede6;
   --color-warm-grey: #a09a90;
   --color-border: #2a2a2a;
-  --color-border-gold: rgba(201, 168, 76, 0.4);
+  --color-border-crimson: rgba(201, 66, 76, 0.4);
 
-  /* Typography */
-  --font-heading: 'Fraunces Variable', Georgia, serif;
+  /* Typography — single sans family, weight does the differentiating.
+     Headlines run tight and heavy; body stays relaxed and readable. */
+  --font-heading: 'Inter Variable', system-ui, sans-serif;
   --font-body: 'Inter Variable', system-ui, sans-serif;
 
-  /* Radius */
+  /* Radius — flatter, more editorial than the previous rounded-lg defaults */
   --radius-sm: 4px;
-  --radius-md: 8px;
-  --radius-lg: 12px;
-  --radius-xl: 16px;
+  --radius-md: 6px;
+  --radius-lg: 10px;
+  --radius-xl: 14px;
 
   /* Shadows */
-  --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.4), 0 4px 16px rgba(0, 0, 0, 0.3);
-  --shadow-gold: 0 0 0 1px rgba(201, 168, 76, 0.4);
-  --shadow-hover: 0 8px 32px rgba(0, 0, 0, 0.5);
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.5), 0 2px 10px rgba(0, 0, 0, 0.35);
+  --shadow-crimson: 0 0 0 1px rgba(201, 66, 76, 0.4);
+  --shadow-hover: 0 16px 40px rgba(0, 0, 0, 0.55);
 
   /* Motion */
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
   --default-transition-duration: 250ms;
   --default-transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Marquee — used by the logo strip */
+  --marquee-duration: 32s;
 }
 
 /* ─── Light Mode Overrides ───────────────────────────
    Same token names, same accent — just flips the base
-   palette. Gold stays gold in both themes; it's the one
+   palette. Crimson stays crimson in both themes; it's the one
    constant the brand is built around.
 ------------------------------------------------------------------- */
 [data-theme='light'] {
   --color-charcoal: #f8f6f2;
   --color-surface: #ffffff;
   --color-surface-2: #f0ede6;
-  --color-gold: #b3903f;
-  --color-gold-muted: rgba(179, 144, 63, 0.12);
+  --color-crimson: #a6293d;
+  --color-crimson-muted: rgba(166, 41, 61, 0.12);
   --color-ivory: #17140f;
   --color-warm-grey: #6b6459;
   --color-border: #e6e1d6;
-  --color-border-gold: rgba(179, 144, 63, 0.35);
+  --color-border-crimson: rgba(166, 41, 61, 0.35);
 }
 
 /* ─── Base Styles ─────────────────────────────────
@@ -100,9 +104,10 @@
   h5,
   h6 {
     font-family: var(--font-heading);
+    font-weight: 600;
     color: var(--color-ivory);
-    line-height: 1.2;
-    letter-spacing: 0.01em;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
   }
 
   a {
@@ -117,12 +122,12 @@
   }
 
   ::selection {
-    background-color: var(--color-gold-muted);
+    background-color: var(--color-crimson-muted);
     color: var(--color-ivory);
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-gold);
+    outline: 2px solid var(--color-crimson);
     outline-offset: 3px;
   }
 
@@ -140,5 +145,46 @@
     html {
       scroll-behavior: auto;
     }
+  }
+}
+
+/* ─── Logo Marquee ─────────────────────────────────
+   Two identical tracks placed edge-to-edge, scrolled
+   left together — the seam is invisible because the
+   content repeats exactly.
+------------------------------------------------------------------- */
+@keyframes marquee-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-track {
+  animation: marquee-scroll var(--marquee-duration) linear infinite;
+}
+
+.marquee-mask {
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    black 8%,
+    black 92%,
+    transparent 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    black 8%,
+    black 92%,
+    transparent 100%
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
   }
 }

@@ -4,9 +4,9 @@ import { SectionHeader } from '@/components/ui/SectionHeader'
 import { site } from '@/data/site'
 
 const stats = [
-  { value: `${new Date().getFullYear() - site.founded}+`, label: 'Years in operation' },
-  { value: '60+', label: 'Engagements delivered' },
-  { value: '18', label: 'Industries served' },
+  { value: `${new Date().getFullYear() - site.founded}+`, label: 'Years editing creators' },
+  { value: '2,400+', label: 'Videos delivered' },
+  { value: '6', label: 'Platforms managed' },
 ]
 
 export function About() {
@@ -16,20 +16,21 @@ export function About() {
         <div>
           <SectionHeader
             eyebrow="About"
-            title="Founded on a simple idea: fewer clients, more attention"
+            title="Founded on a simple idea: fewer channels, more attention"
           />
           <div className="mt-6 max-w-[560px] space-y-4 text-warm-grey">
             <p>
-              Aventera started because too much strategy work stops at the
-              recommendation. We wanted to build a firm that stays through
-              execution — small enough that every client gets a partner,
-              not a rotating account team.
+              Aventera started because too many creators were losing hours
+              to editing and upload logistics instead of making content. We
+              wanted to build a team deep enough that any style of channel —
+              gaming, commentary, vlogs, podcasts — gets an editor who
+              already knows the format, not a generalist learning on the job.
             </p>
             <p>
-              Today we work with a deliberately limited number of businesses
-              at a time, across strategy, operations, and growth — bringing
-              the same senior attention to a four-week engagement as to a
-              year-long one.
+              Today we work with a deliberately limited roster of creators
+              and podcasters at a time, with a dedicated editor per channel
+              and a team that handles formatting and publishing across every
+              platform you're on — so nothing sits finished on a hard drive.
             </p>
           </div>
         </div>
@@ -44,7 +45,7 @@ export function About() {
               transition={{ duration: 0.5, delay: index * 0.08, ease: [0.16, 1, 0.3, 1] }}
               className="rounded-lg border border-border bg-surface p-6 text-center"
             >
-              <p className="font-heading text-4xl text-gold">{stat.value}</p>
+              <p className="font-heading text-4xl text-crimson">{stat.value}</p>
               <p className="mt-2 text-sm text-warm-grey">{stat.label}</p>
             </motion.div>
           ))}

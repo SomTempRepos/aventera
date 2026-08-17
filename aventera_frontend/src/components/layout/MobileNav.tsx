@@ -50,14 +50,14 @@ export function MobileNav({ open, onClose }: MobileNavProps) {
               <button
                 key={item.href}
                 onClick={() => handleSelect(item.href)}
-                className="font-heading text-3xl text-ivory transition-colors duration-150 hover:text-gold"
+                className="font-heading text-3xl text-ivory transition-colors duration-150 hover:text-crimson"
               >
                 {item.label}
               </button>
             ))}
 
             <Button className="mt-4" onClick={() => handleSelect('#contact')}>
-              Start a conversation
+              Start a project
             </Button>
           </motion.nav>
         </motion.div>
